@@ -1,0 +1,444 @@
+:root {
+    --azul: #1E3A8A;
+    --vermelho: #D32F2F;
+    --cinza: #6B7280;
+    --branco: #FFFFFF;
+    --radius: 6px;
+    --max-width: 980px;
+    --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Global */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--cinza);
+    background: #f8fafc;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container centralizado para páginas */
+.container-card {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Centraliza formulário + tabela quando usar .page-center */
+.page-center {
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Card visuals */
+.form-card,
+.table-card {
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(16, 24, 40, 0.06);
+    background: #fff;
+}
+
+/* Topo / rodapé helpers */
+.topo h1 {
+    color: var(--azul);
+    margin: 0;
+    font-weight: 700;
+}
+
+.rodape h3 {
+    color: var(--cinza);
+    margin: 0;
+    font-weight: 600;
+}
+
+.login-area,
+.container-card>main,
+aside,
+section {
+    background: transparent;
+}
+
+.btn-primary {
+    background-color: var(--azul);
+    border-color: var(--azul);
+    color: var(--branco);
+}
+
+.btn-outline-primary {
+    background: var(--branco);
+    color: var(--azul);
+    border-color: var(--azul);
+}
+
+/* Remover: contraste maior para não "sumir" em fundo claro */
+.btn-remove {
+    background: transparent;
+    color: var(--vermelho);
+    border: 1px solid rgba(211, 47, 47, 0.12);
+    padding: 0.22rem 0.4rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+/* Ghost button */
+.btn-ghost {
+    background: var(--branco);
+    color: var(--azul);
+    border: 1px solid var(--azul);
+    padding: 0.22rem 0.4rem;
+    font-size: 0.78rem;
+}
+
+.table thead th {
+    color: var(--azul);
+    font-weight: 600;
+}
+
+.table tbody td {
+    color: #111827;
+}
+
+.form-label {
+    color: var(--azul);
+    font-weight: 600;
+}
+
+.badge-muted {
+    background: #eef2ff;
+    color: var(--azul);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.78rem;
+}
+
+/* ---------------------------
+   Table spacing, widths and responsiveness
+   --------------------------- */
+
+/* Wrapper: garante overflow horizontal quando necessário */
+.table-responsive-nowrap {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable both-edges;
+}
+
+/* Table: layout fixo para colunas previsíveis e controle de espaçamento */
+.table-nowrap {
+    table-layout: fixed;
+    /* colunas obedecem widths definidos no colgroup */
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+}
+
+/* Reduz padding para aproximar colunas */
+.table-nowrap th,
+.table-nowrap td {
+    padding: 0.28rem 0.40rem;
+    /* vertical horizontal reduzido */
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.95rem;
+}
+
+/* Compact actions container */
+.row-actions {
+    display: inline-flex;
+    gap: 0.28rem;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.row-actions .btn {
+    padding: 0.2rem 0.36rem;
+    font-size: 0.78rem;
+    display: inline-block;
+}
+
+/* Garante visibilidade da coluna de ações (não truncar os botões) */
+.table-nowrap col.col-acoes,
+.table-nowrap th.col-acoes,
+.table-nowrap td.col-acoes,
+.table-nowrap td:last-child {
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+/* ---------------------------
+   Column widths   
+   --------------------------- */
+
+/* Tabela de pacientes */
+.table-nowrap col.col-id {
+    width: 6%;
+    min-width: 40px;
+}
+
+.table-nowrap col.col-nome {
+    width: 30%;
+    min-width: 120px;
+}
+
+.table-nowrap col.col-cpf {
+    width: 22%;
+    min-width: 110px;
+}
+
+.table-nowrap col.col-tel {
+    width: 18%;
+    min-width: 110px;
+}
+
+.table-nowrap col.col-acoes {
+    width: 20%;
+    min-width: 110px;
+}
+
+/* Tabela de médicos */
+.table-nowrap col.col-especialidade {
+    width: 20%;
+    min-width: 110px;
+}
+
+.table-nowrap col.col-crm {
+    width: 16%;
+    min-width: 100px;
+}
+
+/* Tabela de consultas e relatórios */
+.table-nowrap col.cons-col-id {
+    width: 6%;
+    min-width: 40px;
+}
+
+.table-nowrap col.cons-col-paciente {
+    width: 22%;
+    min-width: 140px;
+}
+
+.table-nowrap col.cons-col-medico {
+    width: 19%;
+    min-width: 120px;
+}
+
+.table-nowrap col.cons-col-data {
+    width: 14%;
+    min-width: 90px;
+}
+
+.table-nowrap col.cons-col-hora {
+    width: 10%;
+    min-width: 80px;
+}
+
+.table-nowrap col.cons-col-status {
+    width: 14%;
+    min-width: 90px;
+}
+
+.table-nowrap col.cons-col-acoes {
+    width: 21%;
+    min-width: 110px;
+}
+
+/* ---------------------------
+   Form / Relatório Específico
+   --------------------------- */
+
+/* Garante que cada bloco do filtro ocupe 100% da coluna lateral */
+#formRelatorio .mb-2 {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Faz selects e inputs ocuparem 100% do espaço do form group */
+#formRelatorio .form-select,
+#formRelatorio .form-control {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Grid para os inputs de período: duas colunas iguais alinhadas com os selects */
+.period-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Garante que os inputs de data tenham mesma aparência */
+.period-inputs .form-control {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Pequeno ajuste visual para alinhar o select que aparece logo abaixo do radio */
+#formRelatorio .form-check+.form-select,
+#formRelatorio .form-check+.form-control {
+    margin-top: 0.5rem;
+}
+
+/* Botões do formulário: Salvar à esquerda, Limpar à direita */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-actions .ms-auto {
+    margin-left: auto !important;
+}
+
+/* Small date helper (quando inputs não estiverem em grid) */
+.small-date {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 140px;
+    min-width: 90px;
+    flex: 0 0 auto;
+}
+
+/* ---------------------------
+   Media queries (ajustes finos)
+   --------------------------- */
+
+/* Medium screens: aproxima colunas e reduz padding */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+
+    .table-nowrap th,
+    .table-nowrap td {
+        padding: 0.26rem 0.38rem;
+    }
+
+    .row-actions .btn {
+        padding: 0.18rem 0.34rem;
+        font-size: 0.76rem;
+    }
+
+    /* Ajuste de percentuais para telas médias (mais compactas) */
+    .table-nowrap col.col-nome {
+        width: 36%;
+    }
+
+    .table-nowrap col.col-cpf {
+        width: 22%;
+    }
+
+    .table-nowrap col.col-tel {
+        width: 18%;
+    }
+
+    .table-nowrap col.col-acoes {
+        width: 18%;
+        min-width: 100px;
+    }
+}
+
+/* Large screens: evita tabela excessivamente longa */
+@media (min-width: 1200px) {
+
+    .table-nowrap th,
+    .table-nowrap td {
+        padding: 0.30rem 0.44rem;
+    }
+
+    .table-nowrap col.col-nome {
+        width: 34%;
+    }
+
+    .table-nowrap col.col-acoes {
+        width: 16%;
+        min-width: 120px;
+    }
+
+    /* limita crescimento visual da tabela */
+    .table-responsive-nowrap {
+        max-width: var(--max-width);
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Small screens mobile: mantém scroll quando necessário, reduz padding */
+@media (max-width: 767.98px) {
+
+    .table-nowrap th,
+    .table-nowrap td {
+        font-size: 0.88rem;
+        padding: 0.24rem 0.34rem;
+    }
+
+    .row-actions .btn {
+        padding: 0.16rem 0.30rem;
+        font-size: 0.72rem;
+    }
+
+    .table-responsive-nowrap {
+        -webkit-overflow-scrolling: touch;
+        overflow-x: auto;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-actions .ms-auto {
+        margin-left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+    }
+}
+
+/* Extra small very narrow screens */
+@media (max-width: 420px) {
+
+    .table-nowrap td,
+    .table-nowrap th {
+        font-size: 0.78rem;
+        padding-top: 0.24rem;
+        padding-bottom: 0.24rem;
+    }
+
+    .row-actions {
+        gap: 0.22rem;
+    }
+}
+
+/* ---------------------------
+   Accessibility & focus
+   --------------------------- */
+.btn:focus,
+.form-control:focus {
+    outline: 3px solid rgba(30, 58, 138, 0.12);
+    outline-offset: 2px;
+}
+
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
